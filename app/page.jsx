@@ -325,49 +325,75 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Simple form (static only) */}
-            <form className="space-y-4 rounded-2xl border border-slate-800 bg-slate-950/80 p-5">
-              <div>
-                <label className="block text-xs font-medium text-slate-300">
-                  Name
-                </label>
-                <input
-                  type="text"
-                  className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 outline-none focus:border-indigo-400"
-                  placeholder="Your full name"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-medium text-slate-300">
-                  Email
-                </label>
-                <input
-                  type="email"
-                  className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 outline-none focus:border-indigo-400"
-                  placeholder="you@example.com"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-medium text-slate-300">
-                  What do you need help with?
-                </label>
-                <textarea
-                  className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 outline-none focus:border-indigo-400"
-                  rows={4}
-                  placeholder="Example: Resume + interview prep for UAE HR roles / Team training on customer support…"
-                />
-              </div>
-              <button
-                type="submit"
-                className="w-full rounded-full bg-indigo-500 py-2 text-sm font-semibold text-white hover:bg-indigo-400"
-              >
-                Send message
-              </button>
-              <p className="text-[11px] text-slate-500">
-                By submitting, you agree to be contacted via email or WhatsApp
-                for this enquiry.
-              </p>
-            </form>
+           {/* Simple form (Formspree) */}
+<form
+  action="https://formspree.io/f/xzznaejn"
+  method="POST"
+  className="space-y-4 rounded-2xl border border-slate-800 bg-slate-950/80 p-5"
+>
+  <div>
+    <label className="block text-xs font-medium text-slate-300">
+      Name
+    </label>
+    <input
+      type="text"
+      name="name"
+      required
+      className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 outline-none focus:border-indigo-400"
+      placeholder="Your full name"
+    />
+  </div>
+
+  <div>
+    <label className="block text-xs font-medium text-slate-300">
+      Email
+    </label>
+    <input
+      type="email"
+      name="email"
+      required
+      className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 outline-none focus:border-indigo-400"
+      placeholder="you@example.com"
+    />
+  </div>
+
+  <div>
+    <label className="block text-xs font-medium text-slate-300">
+      Phone (optional)
+    </label>
+    <input
+      type="tel"
+      name="phone"
+      className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 outline-none focus:border-indigo-400"
+      placeholder="+91 ..."
+    />
+  </div>
+
+  <div>
+    <label className="block text-xs font-medium text-slate-300">
+      What do you need help with?
+    </label>
+    <textarea
+      name="message"
+      required
+      className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 outline-none focus:border-indigo-400"
+      rows={4}
+      placeholder="Example: Resume + interview prep for UAE HR roles / Team training on customer support…"
+    />
+  </div>
+
+  <button
+    type="submit"
+    className="w-full rounded-full bg-indigo-500 py-2 text-sm font-semibold text-white hover:bg-indigo-400"
+  >
+    Send message
+  </button>
+
+  <p className="text-[11px] text-slate-500">
+    By submitting, you agree to be contacted via email or WhatsApp
+    for this enquiry.
+  </p>
+</form>
           </div>
         </div>
       </section>
